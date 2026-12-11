@@ -230,7 +230,8 @@ body.premiere-body:not(.journey-open) .premiere-footnote { display:none; }
  body.premiere-body:not(.journey-open) .premiere-room { padding:10px; min-height:100svh; }
  body.premiere-body:not(.journey-open) .premiere-frame { min-height:calc(100svh - 20px); grid-template-columns:1fr; grid-template-rows:1fr auto 36px; grid-template-areas:"copy" "ticket" "footer"; }
  body.premiere-body:not(.journey-open) .premiere-copy { padding:26px 22px 14px; align-self:end; }
- body.premiere-body:not(.journey-open) .premiere-room .premiere-title { font-size:clamp(2.9rem,12vw,4rem); line-height:1.12; margin-bottom:10px; }
+ body.premiere-body:not(.journey-open) .premiere-room .premiere-title { font-size:clamp(1.8rem,9vw,2.3rem); line-height:1.12; margin-bottom:10px; }
+ body.premiere-body:not(.journey-open) .premiere-headline-line { display:block; white-space:nowrap; font-size:clamp(1.8rem,9vw,2.3rem); letter-spacing:-.06em; }
  body.premiere-body:not(.journey-open) .premiere-intro { font-size:14px; margin-bottom:14px; }
  body.premiere-body:not(.journey-open) .premiere-count-block { padding:9px 0; margin-bottom:13px; }
  body.premiere-body:not(.journey-open) .premiere-count-heading { font-size:10px; margin-bottom:8px; }
