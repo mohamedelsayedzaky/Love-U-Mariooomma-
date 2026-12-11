@@ -779,3 +779,5 @@ body.premiere-body:not(.journey-open) .premiere-room .premiere-title em{display:
 @media(max-width:620px){.ticket-crown{left:-.32em}}
 
 @media(max-width:620px){.ticket-crown{left:-.52em}}
+.premiere-response-copy{transform:translateX(-8px)}
+@media(max-width:620px){.premiere-response-copy{transform:translateX(-5px)}}
