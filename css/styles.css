@@ -793,3 +793,7 @@ body.premiere-body:not(.journey-open) .premiere-room .premiere-title em{display:
  body.premiere-body:not(.journey-open)>.ambient .glow{filter:blur(64px);opacity:.055;}
  body.premiere-body:not(.journey-open) #tubeBackground{opacity:.48;mix-blend-mode:normal;}
 }
+
+/* Prevent Android's transient blue tap flash on interactive artwork. */
+button,a,[role="button"],[role="switch"]{-webkit-tap-highlight-color:transparent;}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible),[role="switch"]:focus:not(:focus-visible){outline:none;}
