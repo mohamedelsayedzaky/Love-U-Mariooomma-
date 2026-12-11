@@ -222,7 +222,7 @@ $("#startBtn").addEventListener("click", () => {
     return;
   }
   if (Date.now() - startResponseAt < 650) return;
-  if (previewMode) begin(); else toast("الحكاية هتبدأ مع أول دقيقة من يومك ✧");
+  if (previewMode) begin(); else toast("سنعود في اليوم الموعود.. انتظرونا");
 });
 // Pull Cord Lamp interaction adapted from UI Moments (MIT license), fitted to the site palette.
 const lampToggle = $('#lampToggle'); let lampPointer = null, skipLampClick = false;
