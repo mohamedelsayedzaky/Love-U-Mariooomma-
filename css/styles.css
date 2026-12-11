@@ -789,9 +789,6 @@ body.premiere-body:not(.journey-open) .premiere-room .premiere-title em{display:
  body.premiere-body:not(.journey-open) .premiere-room.has-response{height:auto;min-height:100svh;overflow:visible;}
  body.premiere-body:not(.journey-open) .premiere-room.has-response .premiere-frame{height:auto;grid-template-rows:auto auto 36px;align-content:start;}
  body.premiere-body:not(.journey-open) .premiere-copy{align-self:center;}
- body.premiere-body:not(.journey-open)>.ambient .grain{display:none;}
- body.premiere-body:not(.journey-open)>.ambient .glow{filter:blur(64px);opacity:.055;}
- body.premiere-body:not(.journey-open) #tubeBackground{opacity:.48;mix-blend-mode:normal;}
 }
 
 /* Prevent Android's transient blue tap flash on interactive artwork. */
