@@ -162,7 +162,25 @@ async function initTubesBackground() {
     console.warn('Interactive background could not be loaded.', error);
   }
 }
-initTubesBackground();
+function scheduleTubesBackground() {
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!isIOS) {
+    initTubesBackground();
+    return;
+  }
+
+  // Let Safari paint the page first; starting WebGL competes with first render on iOS.
+  const startWhenVisible = () => {
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', startWhenVisible, { once: true });
+      return;
+    }
+    window.setTimeout(initTubesBackground, 500);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(startWhenVisible));
+}
+scheduleTubesBackground();
 document.addEventListener("dblclick", async (event) => {
   const target = event.target.nodeType === 1 ? event.target : event.target.parentElement;
   if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
