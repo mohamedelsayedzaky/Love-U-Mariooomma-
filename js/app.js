@@ -2,7 +2,7 @@
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 // وضع معاينة مؤقت: يفتح الرحلة فورًا. عطّله قبل النشر الحقيقي.
-const previewMode = true; // يسمح للزر بتجاوز الموعد أثناء المعاينة فقط
+const previewMode = false; // النسخة المنشورة تبقى على الصفحة الأولى حتى الموعد
 // منتصف الليل في القاهرة، 2 يناير 2027 (UTC+2).
 const birthdayAt = new Date('2027-01-01T22:00:00Z');
 const hourglassStartsAt = new Date('2026-12-01T22:00:00Z');
