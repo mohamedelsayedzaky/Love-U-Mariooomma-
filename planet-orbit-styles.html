@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081a31">
+  <title>١٠ مدارات للكوكب | ليلة مريومه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#07182c;--navy:#0b2641;--text:#f3eee1;--muted:#a9bac4;--gold:#ecd29a;--accent:#91cbd4;--sans:'IBM Plex Sans Arabic',sans-serif;--latin:'DM Sans',sans-serif;--serif:'Amiri',serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);background:radial-gradient(ellipse at 50% -7%,#1a507050,transparent 48%),radial-gradient(ellipse at 89% 92%,#17456948,transparent 38%),linear-gradient(155deg,#0b2946,#07172b 65%,#081a31);overflow-x:hidden}
+    #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3e8cc;box-shadow:0 0 8px 1px #f3e8cc66;animation:twinkle 3.4s ease-in-out infinite alternate}.star.big{width:3px;height:3px}.star.warm{background:#efae88;box-shadow:0 0 9px 2px #efae8877}@keyframes twinkle{to{opacity:.23;transform:scale(.68)}}
+    main{position:relative;z-index:1;max-width:1540px;margin:auto;padding:28px clamp(14px,3vw,44px) 26px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #d7e0d52b;color:#aabdc4;font:9px var(--latin);letter-spacing:.13em}.top span:last-child{font:10px var(--sans);letter-spacing:0;color:#c6d1d0}.intro{text-align:center;padding:18px 0 17px}.intro .eyebrow{margin:0 0 5px;color:#e8cb91;font:9px var(--latin);letter-spacing:.18em}.intro h1{margin:0;color:#f3eee1;font:700 clamp(2rem,3.4vw,3rem)/1.12 var(--serif)}.intro h1 em{font-style:normal;color:#e9b681}.intro p:last-child{margin:6px 0 0;color:#b8c8cd;font-size:10px;line-height:1.6}.options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.option{min-width:0;position:relative;border:1px solid #c9d9d331;background:linear-gradient(145deg,#dce7e70c,#87a7b408);padding:11px 10px 10px;transition:transform .22s,border-color .22s,background .22s}.option:hover{transform:translateY(-2px);border-color:#ecd29a88}.option.chosen{border-color:#ecd29a;background:linear-gradient(145deg,#ecd29a19,#87a7b408);box-shadow:0 0 0 1px #ecd29a1e,0 9px 24px #020b173d}.head{display:flex;align-items:center;justify-content:space-between;gap:5px}.head b{font-size:11px;font-weight:500;white-space:nowrap}.head small{color:#94acb7;font:7px var(--latin);letter-spacing:.1em;white-space:nowrap}.visual{min-height:88px;display:flex;align-items:center;justify-content:center;gap:3px;direction:ltr;margin:5px 0 7px}.unit{width:48px;display:flex;flex-direction:column;align-items:center;gap:5px}.dial{--progress:50;--angle:180deg;position:relative;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#d7e3e310;border:1px solid #d7e3e31b}.dial:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0b2440;border:1px solid #d7e3e31b}.dial b{position:relative;z-index:4;color:#f4eedf;font:500 14px/1 var(--latin);font-variant-numeric:tabular-nums;letter-spacing:-.055em}.unit small{color:#b4c3c7;font-size:8px;white-space:nowrap}.description{height:33px;margin:0;color:#aebfc5;font-size:8px;line-height:1.65}.choose{width:100%;height:29px;margin-top:5px;border:1px solid #d9c69872;background:transparent;color:#ead6a5;font:9px var(--sans);cursor:pointer;transition:.2s}.choose:hover,.chosen .choose{color:#10253c;background:var(--gold);border-color:var(--gold)}
+    /* 01: thin orbital ring, with one luminous planet */
+    .s1 .dial{border:1px solid color-mix(in srgb,var(--accent) 48%,transparent)}.s1 .sat{width:6px;height:6px}
+    /* 02: a long ellipse leaning through the number */
+    .s2 .dial:after{content:"";position:absolute;inset:6px -3px;border:1px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:50%;transform:rotate(-32deg)}.s2 .sat{width:5px;height:5px}
+    /* 03: a bright progress arc plus a planet */
+    .s3 .dial{background:conic-gradient(from -90deg,var(--accent) calc(var(--progress)*1%),#d7e3e31a 0);box-shadow:0 0 9px color-mix(in srgb,var(--accent) 18%,transparent)}.s3 .dial:before{inset:4px}
+    /* 04: comet-shaped planet with a soft tail */
+    .s4 .dial{border:1px dashed #d7e3e340}.s4 .sat{width:7px;height:7px;background:radial-gradient(circle at 35% 30%,#fff,var(--accent) 58%,#59819a);box-shadow:0 0 10px var(--accent)}.s4 .sat:after{content:"";position:absolute;width:12px;height:4px;right:2px;top:1px;border-radius:60%;background:linear-gradient(90deg,transparent,var(--accent));opacity:.75;transform:rotate(22deg)}
+    /* 05: tiny saturns and rings */
+    .s5 .dial:after{content:"";position:absolute;left:50%;top:50%;width:13px;height:6px;border:1px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg);z-index:5}.s5 .sat{width:5px;height:5px}
+    /* 06: little constellation lights around the orbit */
+    .s6 .dial{background:none;border-color:transparent}.s6 .dial:before{inset:6px;border:1px solid #d7e3e31b}.dot{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#d7e3e34a;transform:translate(-50%,-50%) rotate(var(--dot-angle)) translateY(-20px)}.dot.lit{background:var(--accent);box-shadow:0 0 5px var(--accent)}
+    /* 07: layered orbit lanes, like a small atom */
+    .s7 .dial{border:1px solid #d7e3e325}.s7 .dial:after{content:"";position:absolute;inset:4px -7px;border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);border-radius:50%;transform:rotate(54deg)}.s7 .sat{width:4px;height:4px}
+    /* 08: two planets sharing one route */
+    .s8 .sat{width:6px;height:6px}.sat.secondary{width:4px;height:4px;background:#e9b681;box-shadow:0 0 7px #e9b681;transform:translate(-50%,-50%) rotate(calc(var(--angle) + 150deg)) translateX(17px)}
+    /* 09: a waxing crescent trail */
+    .s9 .dial{background:conic-gradient(from -90deg,var(--accent) calc(var(--progress)*1%),transparent 0);border:1px solid #d7e3e32b}.s9 .dial:before{inset:7px;background:#0b2440;border:0}.s9 .sat{width:5px;height:5px}
+    /* 10: a tilted oval route with a glowing trail */
+    .s10 .dial{border:0}.s10 .dial:before{inset:8px;border:1px solid #d7e3e327}.s10 .dial:after{content:"";position:absolute;inset:7px -5px;border:1px solid color-mix(in srgb,var(--accent) 43%,transparent);border-radius:50%;transform:rotate(26deg)}.s10 .sat{width:6px;height:6px;filter:drop-shadow(0 0 4px var(--accent))}
+    .sat{position:absolute;z-index:6;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);transform:translate(-50%,-50%) rotate(var(--angle)) translateX(21px)}
+    .bottom{display:flex;justify-content:center;align-items:center;gap:9px;margin:14px auto 0;color:#94abb5;font-size:9px}.bottom:before,.bottom:after{content:"";width:min(7vw,60px);height:1px;background:linear-gradient(90deg,transparent,#ddc49380)}.bottom:after{transform:rotate(180deg)}
+    @media(max-width:1200px){.options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:760px){main{padding:22px 13px}.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{padding:10px 8px}.visual{gap:0}.unit{width:44px}.dial{width:40px;height:40px}.dial b{font-size:13px}.sat{transform:translate(-50%,-50%) rotate(var(--angle)) translateX(19px)}.sat.secondary{transform:translate(-50%,-50%) rotate(calc(var(--angle) + 150deg)) translateX(16px)}.dot{transform:translate(-50%,-50%) rotate(var(--dot-angle)) translateY(-18px)}.description{height:39px;font-size:7px}.choose{height:27px}.head b{font-size:10px}}
+    @media(max-width:440px){.options{grid-template-columns:1fr}.option{padding:12px 14px}.visual{gap:6px}.unit{width:50px}.dial{width:45px;height:45px}.dial b{font-size:14px}.sat{transform:translate(-50%,-50%) rotate(var(--angle)) translateX(22px)}.dot{transform:translate(-50%,-50%) rotate(var(--dot-angle)) translateY(-21px)}.head b{font-size:11px}.description{height:auto;min-height:0;font-size:8px}.top{font-size:7px}.top span:last-child{font-size:9px}.intro h1{font-size:2.1rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main>
+    <header class="top"><span>MARYAM’S NIGHT · PLANET ORBITS</span><span>باقي على يوم ميلاد أحلى واحدة في حياتي</span></header>
+    <section class="intro"><p class="eyebrow">02 JANUARY 2027　·　MIDNIGHT</p><h1>١٠ طرق مختلفة<br><em>لكوكب على المدار</em></h1><p>نفس العدّاد الحي، وعشر شخصيات بصرية للكوكب ومساره.</p></section>
+    <section class="options" id="options"></section>
+    <p class="bottom">لون المدار يتبدل مع اقتراب اليوم، وموقع الكوكب يتابع الوقت ✦</p>
+  </main>
+  <script>
+    const sky=document.querySelector('#sky');for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star'+(Math.random()>.84?' big':'')+(Math.random()>.93?' warm':'');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.opacity=String(.25+Math.random()*.68);s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2.5+Math.random()*4)+'s';sky.append(s)}
+    const designs=[
+      ['مدار نظيف','CLEAN ORBIT','حلقة رفيعة وكوكب واحد؛ هادي وواضح.'],
+      ['مسار بيضاوي','ELLIPSE PATH','المدار مائل وممدود، والكوكب يلف حواليه.'],
+      ['قوس التقدم','PROGRESS ARC','حلقة اللون تبيّن الجزء المتبقي، مع كوكب يحدد مكان الوقت.'],
+      ['مذنب صغير','COMET TRAIL','الكوكب وراه ذيل ضوئي قصير يسيب أثره وهو يلف.'],
+      ['كوكب بحلقات','SATURN STYLE','الكوكب نفسه عليه حلقة مائلة صغيرة، مع مدار خارجي.'],
+      ['كوكبة مضيئة','STAR CONSTELLATION','نقط نجوم تنور بالتدريج على محيط المدار.'],
+      ['مسارات متقاطعة','CROSSING LANES','مداران مائلان حوالين نفس الرقم، والكوكب على المسار الخارجي.'],
+      ['كوكبان معًا','BINARY PLANETS','كوكب مضيء وقمر أصغر يدوروا بسرعتين مختلفتين.'],
+      ['هلال ضوئي','CRESCENT TRAIL','قوس رفيع كالهلال مع كوكب صغير عند طرفه.'],
+      ['مدار مائل','TILTED ORBIT','شكل بيضاوي بطبقتين ولمعة خفيفة على مسار الكوكب.']
+    ],units=[['dd','يوم'],['hh','ساعة'],['mm','دقيقة'],['ss','ثانية']],options=document.querySelector('#options');
+    designs.forEach((design,index)=>{const card=document.createElement('article');card.className='option';card.dataset.style=String(index+1);card.innerHTML='<header class="head"><b>'+(index+1)+'. '+design[0]+'</b><small>'+design[1]+'</small></header><div class="visual s'+(index+1)+'"></div><p class="description">'+design[2]+'</p><button class="choose" type="button" aria-pressed="false">اختار ده</button>';const visual=card.querySelector('.visual');units.forEach(([key,label])=>{const u=document.createElement('div');u.className='unit';const dial=document.createElement('div');dial.className='dial';const n=document.createElement('b');n.dataset.time=key;n.textContent='00';dial.append(n);if(index===5){for(let i=0;i<24;i++){const dot=document.createElement('i');dot.className='dot';dot.dataset.dot=String(i);dot.style.setProperty('--dot-angle',(i*15)+'deg');dial.append(dot)}}const sat=document.createElement('i');sat.className='sat';dial.append(sat);if(index===7){const second=document.createElement('i');second.className='sat secondary';dial.append(second)}u.append(dial);const l=document.createElement('small');l.textContent=label;u.append(l);visual.append(u)});options.append(card)});
+    const target=new Date('2027-01-01T22:00:00Z'),maxDays=45;
+    function update(){const ms=Math.max(0,target.getTime()-Date.now()),days=Math.floor(ms/86400000),values=[days,Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60],progress=[Math.min(1,days/maxDays),(ms%86400000)/86400000,(ms%3600000)/3600000,(ms%60000)/60000];let accent=days>7?'#91cbd4':days>1?'#edcc82':'#e78269';if(ms===0)accent='#ef9d77';document.documentElement.style.setProperty('--accent',accent);document.querySelectorAll('.unit').forEach((unit,i)=>{const u=i%4,p=progress[u],d=unit.querySelector('.dial');unit.querySelector('[data-time]').textContent=String(values[u]).padStart(2,'0');d.style.setProperty('--progress',(p*100).toFixed(1));d.style.setProperty('--angle',(p*360-90)+'deg');const active=Math.round(p*24);unit.querySelectorAll('.dot').forEach((dot,j)=>dot.classList.toggle('lit',j<active))})}
+    update();setInterval(update,1000);document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>document.querySelectorAll('.option').forEach(card=>{const active=card===button.closest('.option');card.classList.toggle('chosen',active);card.querySelector('.choose').textContent=active?'ده اختياري ✓':'اختار ده';card.querySelector('.choose').setAttribute('aria-pressed',String(active))})));
+  </script>
+</body>
+</html>
