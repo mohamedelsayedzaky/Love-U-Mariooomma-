@@ -217,7 +217,7 @@ let startResponseShown = false, startResponseAt = 0;
 $("#startBtn").addEventListener("click", () => {
   if (birthdayAt && Date.now() >= birthdayAt.getTime()) { begin(); return; }
   if (!startResponseShown) {
-    startResponseShown = true; startResponseAt = Date.now(); $("#startResponse").hidden = false;
+    startResponseShown = true; startResponseAt = Date.now(); $("#startResponse").hidden = false; $(".premiere-room").classList.add("has-response");
     void prepareJourneyMotion();
     return;
   }
