@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081a31">
+  <title>اختيار شكل العدّاد | ليلة مريومه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#081a31;--deep:#0a2945;--blue:#174d70;--mist:#c7d6d9;--gold:#ecd29a;--coral:#df866d;--muted:#a5b6c2;--sans:'IBM Plex Sans Arabic',sans-serif;--latin:'DM Sans',sans-serif;--serif:'Amiri',serif}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--ink)}body{margin:0;min-height:100vh;color:#f4eee0;font-family:var(--sans);overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#164264 0,transparent 43%),radial-gradient(ellipse at 4% 72%,#15507455 0,transparent 34%),linear-gradient(155deg,#0c2946,#07172c 68%,#081a31)}
+    body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;border:1px solid #bed2dc18;border-radius:50%;transform:rotate(-22deg)}body:before{width:90vw;height:46vw;left:-11vw;top:4vh}body:after{width:70vw;height:36vw;right:-20vw;top:20vh;border-style:dashed;opacity:.7}
+    #sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f5e9c9;box-shadow:0 0 8px 1px #f5e9c966;animation:twinkle 3s ease-in-out infinite alternate}.star.large{width:3px;height:3px}.star.warm{background:#e9ab88;box-shadow:0 0 9px 2px #e9ab8877}@keyframes twinkle{to{opacity:.24;transform:scale(.65)}}
+    main{position:relative;z-index:1;max-width:1460px;margin:auto;padding:44px clamp(20px,5vw,74px) 32px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:19px;border-bottom:1px solid #d5dfd52a;color:#b8c4c5;font:10px var(--latin);letter-spacing:.16em}.masthead b{display:flex;align-items:center;gap:9px;font-weight:500}.masthead b:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px #df866d}.masthead span{font:11px var(--sans);letter-spacing:0;color:#c4d1d2}
+    .intro{text-align:center;padding:32px 0 27px}.eyebrow{margin:0 0 12px;color:var(--gold);font:10px var(--latin);letter-spacing:.2em}.intro h1{margin:0;color:#f3eee1;font:700 clamp(2.5rem,5vw,4.4rem)/1.15 var(--serif)}.intro h1 em{font-style:normal;color:#e6b683}.intro p:last-child{margin:12px 0 0;color:#bcc9cc;font-size:13px;line-height:1.8}.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;direction:rtl}.option{min-width:0;position:relative;border:1px solid #d3e0db32;background:linear-gradient(160deg,#f4f0e40c,#91afc008);padding:17px 16px 15px;transition:border-color .25s,background .25s,transform .25s}.option:hover{transform:translateY(-3px);border-color:#ecd29a88}.option.chosen{border-color:var(--gold);background:linear-gradient(160deg,#ecd29a1c,#91afc00a);box-shadow:0 0 0 1px #ecd29a22,0 16px 42px #020c1b66}.option-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.option-head span:first-child{color:#e4d9c4;font-size:13px;font-weight:500}.option-head small{color:#8ea4b0;font:9px var(--latin);letter-spacing:.12em}.stage{height:180px;display:flex;align-items:center;justify-content:center;margin:13px 0 12px;direction:ltr}.option-foot{min-height:46px;margin:0;color:#aebfc3;font-size:10px;line-height:1.8}.choose{width:100%;height:36px;margin-top:10px;border:1px solid #d9c69872;background:transparent;color:#ead6a5;font:11px var(--sans);cursor:pointer;transition:.2s}.choose:hover,.chosen .choose{color:#10253c;background:var(--gold);border-color:var(--gold)}
+    .unit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.unit b{display:block;direction:ltr;color:#f4eedf;font:500 30px/1 var(--latin);font-variant-numeric:tabular-nums;letter-spacing:-.065em}.unit small{display:block;margin-top:8px;color:#a9bdc6;font:10px var(--sans)}
+    /* 01 · Refined type and hairline dividers */
+    .editorial{gap:0}.editorial .unit{width:70px}.editorial .unit b{color:#f1e3bf;font-size:32px}.editorial .unit small{color:#aebdc3}.editorial .divider{height:40px;width:1px;margin:0 5px;background:linear-gradient(transparent,#d8c496a8,transparent)}
+    /* 02 · Translucent glass tiles */
+    .glass{gap:8px}.glass .unit{width:64px;height:83px;border:1px solid #d8e3dc3e;border-radius:13px;background:linear-gradient(145deg,#dbe7e517,#b8ced009);box-shadow:inset 0 1px #ffffff1b,0 7px 22px #020b1733;backdrop-filter:blur(8px)}.glass .unit b{font-size:28px;color:#f4eedf}.glass .unit small{font-size:9px;margin-top:7px}
+    /* 03 · Mechanical split-flap clock */
+    .flip{gap:7px}.flip .unit{width:64px;gap:0}.flip .unit b{position:relative;width:62px;padding:16px 0 15px;border:1px solid #d8c69755;border-radius:4px;background:linear-gradient(#183d58 0 49%,#102d47 50% 100%);box-shadow:0 6px 0 #041322,0 9px 17px #01091666;color:#f4e7c9;font-size:28px}.flip .unit b:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#071a2c99}.flip .unit small{margin-top:13px;font-size:9px}.flip .colon{align-self:flex-start;margin-top:23px;color:#e4bd80;font:22px var(--latin)}
+    /* 04 · Four small orbit dials */
+    .orbit{gap:7px}.orbit .unit{width:65px;height:92px;justify-content:flex-start;padding-top:6px}.orbit .dial{position:relative;width:63px;height:63px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(from -90deg,#e5c889 0 69%,#bed0d11d 69% 100%)}.orbit .dial:before{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b2440;border:1px solid #d8e5de22}.orbit .unit b{position:relative;z-index:1;font-size:22px;color:#f3e8cc}.orbit .unit small{margin-top:8px;font-size:9px}.orbit .unit:nth-child(2) .dial{background:conic-gradient(from -90deg,#df8c70 0 46%,#bed0d11d 46% 100%)}.orbit .unit:nth-child(3) .dial{background:conic-gradient(from -90deg,#b6d0d0 0 82%,#bed0d11d 82% 100%)}.orbit .unit:nth-child(4) .dial{background:conic-gradient(from -90deg,#e5c889 0 28%,#bed0d11d 28% 100%)}
+    .bottom-note{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;color:#91a8b2;font-size:10px}.bottom-note:before,.bottom-note:after{content:"";width:min(8vw,86px);height:1px;background:linear-gradient(90deg,transparent,#ddc49388)}.bottom-note:after{transform:rotate(180deg)}
+    @media(max-width:1050px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{height:160px}}
+    @media(max-width:540px){main{padding:24px 15px}.masthead{font-size:8px}.masthead span{font-size:9px}.intro{padding:27px 0 21px}.intro h1{font-size:2.6rem}.intro p:last-child{font-size:11px}.options{grid-template-columns:1fr;gap:12px}.option{padding:14px}.stage{height:138px;margin:9px 0}.option-foot{min-height:0}.bottom-note{font-size:8px}.bottom-note:before,.bottom-note:after{width:22px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main>
+    <header class="masthead"><b>MARYAM’S NIGHT · VISUAL STUDIES</b><span>اختاري إحساس العدّاد</span></header>
+    <section class="intro">
+      <p class="eyebrow">02 JANUARY 2027　·　MIDNIGHT</p>
+      <h1>باقي على يوم ميلاد<br><em>أحلى واحدة في حياتي</em></h1>
+      <p>أربع طرق لعرض نفس العدّاد… شوفي أنهي واحدة شبه اللي في بالك.</p>
+    </section>
+    <section class="options" aria-label="اختيارات شكل العدّاد">
+      <article class="option" data-style="editorial">
+        <header class="option-head"><span>١. أرقام هادية</span><small>EDITORIAL</small></header>
+        <div class="stage editorial">
+          <div class="unit"><b data-time="dd">00</b><small>يوم</small></div><i class="divider"></i>
+          <div class="unit"><b data-time="hh">00</b><small>ساعة</small></div><i class="divider"></i>
+          <div class="unit"><b data-time="mm">00</b><small>دقيقة</small></div><i class="divider"></i>
+          <div class="unit"><b data-time="ss">00</b><small>ثانية</small></div>
+        </div>
+        <p class="option-foot">أرقام واضحة ومساحات واسعة، من غير صناديق حوالين الوحدات.</p>
+        <button class="choose" type="button" aria-pressed="false">اختار ده</button>
+      </article>
+      <article class="option" data-style="glass">
+        <header class="option-head"><span>٢. زجاج مضيء</span><small>SOFT GLASS</small></header>
+        <div class="stage glass">
+          <div class="unit"><b data-time="dd">00</b><small>يوم</small></div>
+          <div class="unit"><b data-time="hh">00</b><small>ساعة</small></div>
+          <div class="unit"><b data-time="mm">00</b><small>دقيقة</small></div>
+          <div class="unit"><b data-time="ss">00</b><small>ثانية</small></div>
+        </div>
+        <p class="option-foot">كل رقم في لوح شفاف خفيف يلقط لون النجوم حواليه.</p>
+        <button class="choose" type="button" aria-pressed="false">اختار ده</button>
+      </article>
+      <article class="option" data-style="flip">
+        <header class="option-head"><span>٣. ساعة بقلبات</span><small>FLIP CLOCK</small></header>
+        <div class="stage flip">
+          <div class="unit"><b data-time="dd">00</b><small>يوم</small></div><i class="colon">:</i>
+          <div class="unit"><b data-time="hh">00</b><small>ساعة</small></div><i class="colon">:</i>
+          <div class="unit"><b data-time="mm">00</b><small>دقيقة</small></div><i class="colon">:</i>
+          <div class="unit"><b data-time="ss">00</b><small>ثانية</small></div>
+        </div>
+        <p class="option-foot">إحساس ساعة ميكانيكية؛ الأرقام كأنها ألواح بتتقلب مع الوقت.</p>
+        <button class="choose" type="button" aria-pressed="false">اختار ده</button>
+      </article>
+      <article class="option" data-style="orbit">
+        <header class="option-head"><span>٤. مدارات صغيرة</span><small>ORBIT DIALS</small></header>
+        <div class="stage orbit">
+          <div class="unit"><div class="dial"><b data-time="dd">00</b></div><small>يوم</small></div>
+          <div class="unit"><div class="dial"><b data-time="hh">00</b></div><small>ساعة</small></div>
+          <div class="unit"><div class="dial"><b data-time="mm">00</b></div><small>دقيقة</small></div>
+          <div class="unit"><div class="dial"><b data-time="ss">00</b></div><small>ثانية</small></div>
+        </div>
+        <p class="option-foot">حلَق صغيرة حوالين الوقت؛ أقرب شكل لأجواء السما والنجوم.</p>
+        <button class="choose" type="button" aria-pressed="false">اختار ده</button>
+      </article>
+    </section>
+    <p class="bottom-note">الأرقام بتتحدّث بنفس العدّاد في كل الاختيارات　✦</p>
+  </main>
+  <script>
+    const sky=document.querySelector('#sky');
+    for(let i=0;i<115;i++){const s=document.createElement('i');s.className='star'+(Math.random()>.82?' large':'')+(Math.random()>.91?' warm':'');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.opacity=String(.28+Math.random()*.68);s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2.2+Math.random()*4)+'s';sky.append(s)}
+    const target=new Date('2027-01-01T22:00:00Z');
+    function update(){let n=Math.max(0,target.getTime()-Date.now());const v=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60].map(x=>String(x).padStart(2,'0'));document.querySelectorAll('[data-time]').forEach(el=>{el.textContent=v[{dd:0,hh:1,mm:2,ss:3}[el.dataset.time]]})}
+    update();setInterval(update,1000);
+    document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.option').forEach(card=>{const active=card===button.closest('.option');card.classList.toggle('chosen',active);card.querySelector('.choose').setAttribute('aria-pressed',String(active));card.querySelector('.choose').textContent=active?'ده اختياري ✓':'اختار ده'})}));
+  </script>
+</body>
+</html>
