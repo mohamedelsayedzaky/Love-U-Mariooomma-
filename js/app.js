@@ -327,6 +327,7 @@ function setCountdownDigits(element, value) {
 function updateHourglass(remaining) {
   const total = birthdayAt.getTime() - hourglassStartsAt.getTime();
   const fraction = Math.max(0, Math.min(1, remaining / total));
+  const visibleFraction = remaining > 0 ? Math.max(fraction, 0.18) : 0;
   const depthForAreaFraction = (amount, height, wideWidth, narrowWidth) => {
     if (amount <= 0) return 0;
     if (amount >= 1) return height;
@@ -335,11 +336,11 @@ function updateHourglass(remaining) {
     const discriminant = Math.max(0, wideWidth ** 2 - 2 * taper * fullArea * amount);
     return (wideWidth - Math.sqrt(discriminant)) / taper;
   };
-  const topDepth = depthForAreaFraction(fraction, 41, 44, 4);
+  const topDepth = depthForAreaFraction(visibleFraction, 41, 44, 4);
   const topY = 16 + topDepth;
   const inset = topDepth * (20 / 41);
   const leftX = 28 + inset, rightX = 72 - inset;
-  const drained = 1 - fraction;
+  const drained = 1 - visibleFraction;
   const bottomDepth = depthForAreaFraction(drained, 39, 44, 6);
   const bottomY = 104 - bottomDepth;
   const bottomInset = bottomDepth * (19 / 39);
