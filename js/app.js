@@ -43,7 +43,7 @@ function prepareJourneyMotion() {
 }
 function seedStars() {
   const field = $("#stars");
-  const starCount = matchMedia('(max-width: 620px)').matches ? 48 : matchMedia('(max-width: 1024px)').matches ? 76 : 108;
+  const starCount = matchMedia('(max-width: 620px)').matches ? 14 : matchMedia('(max-width: 1024px)').matches ? 22 : 48;
   for (let i = 0; i < starCount; i += 1) {
     const star = document.createElement("i"); star.className = "star";
     star.style.left = Math.random() * 100 + "%"; star.style.top = Math.random() * 100 + "%";
@@ -162,7 +162,17 @@ async function initTubesBackground() {
     console.warn('Interactive background could not be loaded.', error);
   }
 }
-initTubesBackground();
+function scheduleTubesBackground() {
+  if (navigator.connection?.saveData) return;
+  const startWhenIdle = () => {
+    const run = () => { if (!document.hidden) initTubesBackground(); };
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 7000 });
+    else window.setTimeout(run, 1800);
+  };
+  if (document.readyState === 'complete') startWhenIdle();
+  else window.addEventListener('load', startWhenIdle, { once: true });
+}
+scheduleTubesBackground();
 document.addEventListener("dblclick", async (event) => {
   const target = event.target.nodeType === 1 ? event.target : event.target.parentElement;
   if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
@@ -185,6 +195,24 @@ document.addEventListener("dblclick", async (event) => {
 
   } catch (_) { toast("مش قادر أنسخ النص دلوقتي"); }
 });
+function ensureFullStyles() {
+  if (window.__stylesReady) return Promise.resolve();
+  const link = document.getElementById('mainStylesheet');
+  if (!link) return Promise.resolve();
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      link.media = 'all';
+      window.__stylesReady = true;
+      resolve();
+    };
+    link.addEventListener('load', finish, { once: true });
+    if (link.media === 'all' || link.dataset.loaded === '1') finish();
+    window.setTimeout(finish, 3000);
+  });
+}
 function toast(message) {
   const box = $("#toast"); box.textContent = message; box.classList.add("show"); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
@@ -204,7 +232,11 @@ function celebrate(count) {
 }
 async function begin() {
   if (started || (!previewMode && (!birthdayAt || Date.now() < birthdayAt.getTime()))) return;
+  $("#startBtn").classList.remove("is-inviting");
+  setHourglassHeat(0);
   await prepareJourneyMotion();
+  if (started || (!previewMode && (!birthdayAt || Date.now() < birthdayAt.getTime()))) return;
+  await ensureFullStyles();
   if (started || (!previewMode && (!birthdayAt || Date.now() < birthdayAt.getTime()))) return;
   if (!travelerDragInitialized) { setupTravelerDrag(); travelerDragInitialized = true; }
   started = true; document.body.classList.add("journey-open"); $("#countHint").textContent = "الليلة بدأت… خدي وقتك مع كل تفصيلة";
@@ -307,12 +339,37 @@ function updateHourglass(remaining) {
   $("#hourglass").classList.toggle("is-running", isRunning);
   $("#hourglass").setAttribute("aria-label", fraction <= 0 ? "الساعة الرملية فرغت، وصل يوم الميلاد" : "الرمل المتبقي حتى عيد الميلاد");
 }
+let lastFinalTickSecond = -1, hourglassHeat = -1;
+function setHourglassHeat(heat) {
+  const value = Math.round(Math.max(0, Math.min(1, heat)) * 1000) / 1000;
+  if (value === hourglassHeat) return;
+  hourglassHeat = value;
+  $("#hourglass")?.style.setProperty("--hg-heat", String(value));
+}
+function pulseFinalSecond(secondValue) {
+  if (secondValue === lastFinalTickSecond) return;
+  lastFinalTickSecond = secondValue;
+  const cell = $("#ss")?.closest(".count-cell");
+  if (!cell) return;
+  cell.classList.remove("is-final-tick");
+  void cell.offsetWidth;
+  cell.classList.add("is-final-tick");
+}
 function tick() {
   if (!birthdayAt) { $("#countHint").textContent = "حدّدي موعد عيد الميلاد قبل الإطلاق"; return; }
   if (!started) $("#countHint").textContent = previewMode ? "وضع المعاينة مفتوح — زر البداية يفتح الرحلة" : "الرسالة هتفتح مع أول دقيقة من يومها";
   const remaining = birthdayAt.getTime() - Date.now();
   updateHourglass(Math.max(0, remaining));
+  const countdown = $(".countdown");
+  if (remaining > 0 && remaining <= 60000) {
+    countdown.classList.add("is-final-minute");
+    pulseFinalSecond(Math.ceil(remaining / 1000));
+  } else {
+    countdown.classList.remove("is-final-minute");
+  }
   if (remaining <= 0) {
+    setHourglassHeat(1);
+    $("#startBtn").classList.add("is-inviting");
     const countdown = $(".countdown");
     if (!countdown.classList.contains("is-birthday")) {
       countdown.classList.add("is-birthday");
