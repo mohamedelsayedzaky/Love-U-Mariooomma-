@@ -327,17 +327,35 @@ function setCountdownDigits(element, value) {
 function updateHourglass(remaining) {
   const total = birthdayAt.getTime() - hourglassStartsAt.getTime();
   const fraction = Math.max(0, Math.min(1, remaining / total));
-  const topY = 16 + fraction * 41;
-  const inset = (topY - 16) * (20 / 41);
+  const depthForAreaFraction = (amount, height, wideWidth, narrowWidth) => {
+    if (amount <= 0) return 0;
+    if (amount >= 1) return height;
+    const taper = (wideWidth - narrowWidth) / height;
+    const fullArea = ((wideWidth + narrowWidth) * height) / 2;
+    const discriminant = Math.max(0, wideWidth ** 2 - 2 * taper * fullArea * amount);
+    return (wideWidth - Math.sqrt(discriminant)) / taper;
+  };
+  const topDepth = depthForAreaFraction(fraction, 41, 44, 4);
+  const topY = 16 + topDepth;
+  const inset = topDepth * (20 / 41);
   const leftX = 28 + inset, rightX = 72 - inset;
-  const drained = 1 - fraction, bottomY = 104 - drained * 39;
-  const bottomInset = drained * 22;
-  const bottomLeft = 50 - bottomInset, bottomRight = 50 + bottomInset;
-  $("#hourglassTopSand").setAttribute("d", "M28 16H72L" + rightX.toFixed(2) + " " + topY.toFixed(2) + "L" + leftX.toFixed(2) + " " + topY.toFixed(2) + "Z");
-  $("#hourglassBottomSand").setAttribute("d", "M28 104H72L" + bottomRight.toFixed(2) + " " + bottomY.toFixed(2) + "L" + bottomLeft.toFixed(2) + " " + bottomY.toFixed(2) + "Z");
+  const drained = 1 - fraction;
+  const bottomDepth = depthForAreaFraction(drained, 39, 44, 6);
+  const bottomY = 104 - bottomDepth;
+  const bottomInset = bottomDepth * (19 / 39);
+  const bottomHalf = 22 - bottomInset;
+  const bottomLeft = 50 - bottomHalf, bottomRight = 50 + bottomHalf;
+  const topPath = "M28 16H72L" + rightX.toFixed(2) + " " + topY.toFixed(2) + "L" + leftX.toFixed(2) + " " + topY.toFixed(2) + "Z";
+  const bottomPath = "M28 104H72L" + bottomRight.toFixed(2) + " " + bottomY.toFixed(2) + "L" + bottomLeft.toFixed(2) + " " + bottomY.toFixed(2) + "Z";
+  const topSand = $("#hourglassTopSand"), bottomSand = $("#hourglassBottomSand");
+  if (topSand.getAttribute("d") !== topPath) topSand.setAttribute("d", topPath);
+  if (bottomSand.getAttribute("d") !== bottomPath) bottomSand.setAttribute("d", bottomPath);
+  const stream = $("#hourglassStream"), streamPath = "M50 58V" + bottomY.toFixed(2);
+  if (stream && stream.getAttribute("d") !== streamPath) stream.setAttribute("d", streamPath);
   const isRunning = Date.now() >= hourglassStartsAt.getTime() && remaining > 0;
   $("#hourglass").classList.toggle("is-running", isRunning);
-  $("#hourglass").setAttribute("aria-label", fraction <= 0 ? "الساعة الرملية فرغت، وصل يوم الميلاد" : "الرمل المتبقي حتى عيد الميلاد");
+  const hourglassLabel = fraction <= 0 ? "الساعة الرملية فرغت، وصل يوم الميلاد" : "الرمل المتبقي حتى عيد الميلاد";
+  if ($("#hourglass").getAttribute("aria-label") !== hourglassLabel) $("#hourglass").setAttribute("aria-label", hourglassLabel);
 }
 let lastFinalTickSecond = -1, hourglassHeat = -1;
 function setHourglassHeat(heat) {
