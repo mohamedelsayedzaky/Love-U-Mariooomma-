@@ -2726,3 +2726,24 @@ body.last-page-open .music-mute{z-index:26000}
   .letter-scroll-stage { min-height: 100vh !important; min-height: 100lvh !important; scroll-snap-align: start; scroll-snap-stop: always; }
   .envelope-screen, .birthday-envelope { height: 100vh; height: 100lvh; min-height: 100vh; min-height: 100lvh; }
 }
+/* Letter copy: clear, readable Arabic body text using IBM Plex Sans Arabic (loaded via Google Fonts). */
+#letterCopy .letter-greeting,
+#letterCopy .letter-praise,
+#letterCopy .letter-queen-line,
+#letterCopy .letter-paragraph,
+#letterCopy .letter-signoff{font-family:'IBM Plex Sans Arabic',sans-serif!important;letter-spacing:normal}
+#letterCopy .letter-greeting{font-weight:700;font-size:clamp(22px,4vw,38px);line-height:1.35;color:#0d3c50!important}
+#letterCopy .letter-praise{font-size:clamp(15.5px,4.2vw,18px);line-height:1.8;font-weight:500;color:#153f4f!important}
+#letterCopy .letter-queen-line{font-size:clamp(13px,3.6vw,15px);line-height:1.9;font-weight:600;color:#8c4a2c!important}
+#letterCopy .letter-paragraph{font-size:clamp(15.5px,4.3vw,18px);line-height:1.9;font-weight:500;color:#153f4f!important}
+#letterCopy .letter-signoff{font-size:clamp(16px,4.5vw,19px);line-height:1.8;font-weight:600;color:#8f4429!important}
+@media(max-width:620px){
+  #letterCopy .letter-greeting{font-size:clamp(21px,5.5vw,28px)}
+  #letterCopy .letter-praise{font-size:clamp(15.5px,4.25vw,17.5px);line-height:1.75}
+  #letterCopy .letter-queen-line{font-size:clamp(13px,3.6vw,15px);line-height:1.9}
+  #letterCopy .letter-paragraph{font-size:clamp(15px,4.15vw,17px);line-height:1.88}
+  #letterCopy .letter-signoff{font-size:clamp(16px,4.4vw,18.5px);line-height:1.75}
+}
+
+/* Welcome sentence: classy classic Naskh (Amiri) instead of the playful/fallback font. */
+#birthdayWelcomeTitle{font-family:'Amiri',serif!important;font-weight:700;line-height:1.55;font-size:clamp(1.02rem,5.1vw,3.5rem);color:#ffe7bd;text-shadow:0 1px 0 #9a642766,0 2px 16px #ffcf7a66}
